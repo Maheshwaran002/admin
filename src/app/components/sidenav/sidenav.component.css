@@ -1,0 +1,77 @@
+.sidebar {
+  width: 200px; /* Reduced from 200px for desktop */
+  height: calc(100vh - 75px);
+  position: fixed;
+  top: 75px;
+  left: 0;
+  background-color: white;
+  padding: 10px 20px 30px 20px; /* Reduced padding */
+  overflow-y: auto;
+  border-right: 2px solid #ddd;
+}
+
+.fa {
+  margin-right: 8px; /* Slightly reduced */
+  font-size: 14px; /* Slightly smaller icons */
+  color: #262262;
+}
+
+.bank {
+  font-size: 14px; /* Smaller text */
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar ul li {
+  padding: 20px 10px 20px 15px; /* Reduced padding */
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-bottom: 1px solid #ededed;
+}
+
+.sidebar ul li:hover {
+  background-color: #e2f5fc;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 4px !important;
+  scrollbar-width: thin !important;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: #aeaeae;
+  border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background-color: #737272;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background-color: #f4f4f4;
+}
+
+/* Mobile View */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 60%; /* Full width on mobile dropdown */
+    height: auto;
+    position: relative;
+    top: 0;
+    border-right: none;
+    padding: 10px; /* Reduced padding */
+  }
+  .sidebar ul li {
+    padding: 12px; /* Even smaller padding for mobile */
+  }
+  .mobile-sidenav {
+    width: 70%;
+    left: 15%; /* (100% - 70%) / 2 */
+  }
+}/*# sourceMappingURL=sidenav.component.css.map */

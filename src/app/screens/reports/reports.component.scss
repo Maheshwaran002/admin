@@ -1,0 +1,29 @@
+.filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  flex-wrap: nowrap; /* 🔥 keeps everything in one line */
+}
+
+/* Field widths */
+.field.report {
+  width: 220px;
+}
+
+.field.month {
+  width: 180px;
+}
+
+.field.company {
+  width: 160px;
+}
+
+.field.approve {
+  width: 160px;
+}
+
+.search-btn {
+  height: 56px;
+  min-width: 100px;
+}

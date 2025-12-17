@@ -1,0 +1,79 @@
+<nav
+  class="navbar flex justify-between items-center bg-white-100 pt-10 pb-10 pl-20 pr-20 relative"
+>
+  <!-- Menu Button (Mobile Only) -->
+  <button class="menu-btn" (click)="toggleMenu()" *ngIf="isMobileView">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <!-- Logo (Left Side) -->
+  <div class="nav-left flex items-center">
+    <img
+      src="assets/images/vng_logo.svg"
+      alt="VNG Logo"
+      [class.small-logo]="isMobileView"
+    />
+    <div class="pl-35 relative">
+      <app-dashboard> </app-dashboard>
+    </div>
+  </div>
+  <!-- Bank Selector (Centered) -->
+  <!-- <div class="nav-center">
+    <mat-form-field>
+      <mat-select [(value)]="selectedBank" (selectionChange)="onBankChange($event)" placeholder="Please Select Bank">
+        <mat-option *ngFor="let bank of bankAccounts" [value]="bank">
+          {{ bank.bankName }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div> -->
+  <div
+    class="nav-right flex items-center"
+    [class.mobile-nav-right]="isMobileView"
+  >
+    <!-- Settings Button -->
+    <div
+      class="nav-item flex items-center justify-center"
+      (click)="b2bConfig()"
+    >
+      <mat-icon class="flex items-center justify-center">settings</mat-icon>
+    </div>
+    <!-- User Info -->
+    <div
+      class="nav-item flex items-center justify-center user-profile"
+      *ngIf="username; else guestUser"
+    >
+      <div class="avatar flex justify-center items-center fnt-18 font-semibold">
+        {{ username | slice : 0 : 1 }}
+      </div>
+      <div class="user-details flex flex-column justify-center">
+        <span class="user-name">{{ username.toUpperCase() }}</span>
+        <!-- <span class="last-login">
+          Last login:
+          {{ lastLoginDate ? (lastLoginDate | date : "medium") : "No record" }}
+        </span> -->
+      </div>
+    </div>
+    <ng-template #guestUser>
+      <div class="nav-item flex items-center justify-center user-profile">
+        <div class="avatar">G</div>
+        <div class="user-details">
+          <span class="user-name">Guest</span>
+          <span class="last-login">No login record</span>
+        </div>
+      </div>
+    </ng-template>
+    <!-- Logout Button -->
+    <div class="nav-item flex items-center justify-center" (click)="logout()">
+      <mat-icon class="flex items-center justify-center">logout</mat-icon>
+    </div>
+  </div>
+  <!-- Mobile Sidenav -->
+  <div class="mobile-sidenav" *ngIf="isMobileView && showMenu">
+    <div class="mobile-user-info">
+      <mat-icon>account_circle</mat-icon>
+      <span *ngIf="username; else guestUser">{{ username }}</span>
+      <ng-template #guestUser><span>Guest</span></ng-template>
+    </div>
+    <app-sidenav (menuItemClicked)="closeMenu()"></app-sidenav>
+  </div>
+</nav>

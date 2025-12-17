@@ -1,0 +1,97 @@
+<h2 mat-dialog-title class="txt-center">{{ getTitle() }}</h2>
+<mat-dialog-content>
+  <!-- Bank Details Template -->
+  <ng-template [ngIf]="data.type === 'bank'">
+    <form #bankForm="ngForm" (ngSubmit)="saveBank(bankForm)" class="flex flex-column m-1 items-center">
+      <mat-form-field appearance="fill" class="w-100">
+        <input matInput placeholder="Account Number" [(ngModel)]="bankDetails.accNo" name="accNo" required [pattern]="accountNumberRegex">
+        <mat-error *ngIf="bankForm.controls['accNo']?.hasError('required') && bankForm.controls['accNo']?.touched">
+          Account Number is required
+        </mat-error>
+        <mat-error *ngIf="bankForm.controls['accNo']?.hasError('pattern') && bankForm.controls['accNo']?.touched">
+          Must be 10-16 digits
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="w-100">
+        <input matInput placeholder="Bank Name" [(ngModel)]="bankDetails.bankName" name="bankName" required [pattern]="bankNameRegex">
+        <mat-error *ngIf="bankForm.controls['bankName']?.hasError('required') && bankForm.controls['bankName']?.touched">
+          Bank Name is required
+        </mat-error>
+        <mat-error *ngIf="bankForm.controls['bankName']?.hasError('pattern') && bankForm.controls['bankName']?.touched">
+          Must be 2-50 characters (letters, numbers, spaces, hyphens, periods)
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="w-100">
+        <input matInput placeholder="Remarks" [(ngModel)]="bankDetails.remarks" name="remarks" required >
+        <mat-error *ngIf="bankForm.controls['remarks']?.hasError('required') && bankForm.controls['remarks']?.touched">
+          Remarks is required
+        </mat-error>
+      </mat-form-field>
+      <mat-dialog-actions>
+        <button mat-button type="button" (click)="dialogRef.close()">Cancel</button>
+        <button mat-button type="submit" color="primary">Save</button>
+      </mat-dialog-actions>
+    </form>
+  </ng-template>
+
+  <!-- PAN Details Template -->
+  <ng-template [ngIf]="data.type === 'pan'">
+    <form #panForm="ngForm" (ngSubmit)="savePan(panForm)" class="flex flex-column m-1 items-center">
+      <mat-form-field appearance="fill" class="w-100">
+        <input matInput placeholder="Pan Number" [(ngModel)]="panDetails.panNo" name="panNo" required [pattern]="panRegex" (input)="convertPanToUppercase()">
+        <mat-error *ngIf="panForm.controls['panNo']?.hasError('required') && panForm.controls['panNo']?.touched">
+          PAN Number is required
+        </mat-error>
+        <mat-error *ngIf="panForm.controls['panNo']?.hasError('pattern') && panForm.controls['panNo']?.touched">
+          Pan Number is Invalid
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="w-100">
+        <input matInput placeholder="Remarks" [(ngModel)]="panDetails.remarks" name="remarks" required >
+        <mat-error *ngIf="panForm.controls['remarks']?.hasError('required') && panForm.controls['remarks']?.touched">
+            Remarks is required
+        </mat-error>
+
+      </mat-form-field>
+
+      <mat-dialog-actions>
+        <button mat-button type="button" (click)="dialogRef.close()">Cancel</button>
+        <button mat-button type="submit" color="primary">Save</button>
+      </mat-dialog-actions>
+    </form>
+  </ng-template>
+
+  <!-- GST Details Template -->
+  <ng-template [ngIf]="data.type === 'gst'">
+    <form #gstForm="ngForm" (ngSubmit)="saveGst(gstForm)" class="flex flex-column m-1 items-center">
+      <mat-form-field appearance="fill" class="w-100">
+        <input matInput placeholder="GST Number" [(ngModel)]="gstDetails.gstNo" name="gstNo" required [pattern]="gstRegex" (input)="convertGstToUppercase()">
+        <mat-error *ngIf="gstForm.controls['gstNo']?.hasError('required') && gstForm.controls['gstNo']?.touched">
+          GST Number is required
+        </mat-error>
+        <mat-error *ngIf="gstForm.controls['gstNo']?.hasError('pattern') && gstForm.controls['gstNo']?.touched">
+          Must be in format like 27ABCDE1234F1Z5
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="w-100">
+        <input matInput placeholder="Remarks" [(ngModel)]="gstDetails.remarks" name="remarks" required >
+        <mat-error *ngIf="gstForm.controls['remarks']?.hasError('required') && gstForm.controls['remarks']?.touched">
+            Remarks is required
+        </mat-error>
+        <mat-error *ngIf="gstForm.controls['remarks']?.hasError('pattern') && gstForm.controls['remarks']?.touched">
+          Use only letters, numbers, spaces, hyphens, or underscores (1-50 characters)
+        </mat-error>
+      </mat-form-field>
+
+      <mat-dialog-actions>
+        <button mat-button type="button" (click)="dialogRef.close()">Cancel</button>
+        <button mat-button type="submit" color="primary">Save</button>
+      </mat-dialog-actions>
+    </form>
+  </ng-template>
+</mat-dialog-content>
+

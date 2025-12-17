@@ -1,0 +1,21 @@
+.grid-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* Space between rows */
+    padding: 16px;
+  }
+  
+  .form-row {
+    display: flex;
+    align-items: baseline; /* Vertically center the label and input */
+    gap: 10px; /* Space between label and input */
+  }
+  
+  .form-label {
+    width: 120px; /* Fixed width for labels to ensure alignment */
+    font-weight: 500;
+  }
+  
+  .form-field {
+    flex: 1; /* Input field takes remaining space */
+  }

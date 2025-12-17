@@ -1,0 +1,412 @@
+<div class="container">
+  <div class="card bg-white-100" style="margin: 0px 0px 80px 0px; border-radius: 10px;">
+    <h4 style="text-align: center;">User Company Profile Details</h4>
+    <form [formGroup]="userCompanyLog">
+      <div class="filter-container">
+        <mat-form-field appearance="outline" style="-webkit-text-fill-color: white;">
+          <input matInput placeholder="Filter" (keyup)="applyFilter($event)">
+          <mat-icon matSuffix class="icon">search</mat-icon>
+        </mat-form-field>
+      </div>
+      <div class="content flex col-gap-30 justify-end p-10">
+        <div>
+          <mat-form-field appearance="fill">
+            <input matInput placeholder="Enter Mobile No" formControlName="mobileNo">
+          </mat-form-field>
+        </div>
+        <div>
+          <button class="btn submit-btn flex items-center pt-10 pb-10 pr-30 pl-30 ternary br-8 fnt-12 font-semibold" 
+                  (click)="getUsrAndCompProfile(currentPage, pageSize)">Search</button>
+        </div>
+      </div>
+
+      <div *ngIf="showTable" class="tab">
+        <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8 custom-table">
+          <!-- S.No Column -->
+          <ng-container matColumnDef="sno">
+            <th mat-header-cell *matHeaderCellDef style="text-align: center;">S.No</th>
+            <td mat-cell *matCellDef="let row; let i = index">
+              {{ i + 1 + (pageIndex * pageSize) }}
+            </td>
+          </ng-container>
+
+          <!-- User Column -->
+          <ng-container matColumnDef="user">
+            <th mat-header-cell *matHeaderCellDef style="text-align: left;">User</th>
+            <td mat-cell *matCellDef="let element">
+              <div>
+                <span class="spanFont">Login_uq_id:</span>
+                {{ element.login_uq_id ? element.login_uq_id : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">usr_id:</span>
+                {{ element.usr_id ? element.usr_id : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">user_name:</span>
+                {{ element.user_name ? element.user_name : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">acc_status:</span>
+                {{ element.acc_status ? element.acc_status : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">access_type:</span>
+                {{ element.access_type ? element.access_type : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">email_id:</span>
+                {{ element.email_id ? element.email_id : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">login_attempts:</span>
+                {{ element.login_attempts ? element.login_attempts : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">exclusion:</span>
+                {{ element.exclusion ? element.exclusion : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">settings:</span>
+                {{ element.settings ? element.settings : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">user_type:</span>
+                {{ element.user_type ? element.user_type : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">user_created_date:</span>
+                {{ element.user_created_date ? element.user_created_date : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">last_login_date:</span>
+                {{ element.last_login_date ? element.last_login_date : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">pwd_reset:</span>
+                {{ element.pwd_reset ? element.pwd_reset : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">otp_flg:</span>
+                {{ element.otp_flg ? element.otp_flg : 'null' }}
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Company Column -->
+          <ng-container matColumnDef="company">
+            <th mat-header-cell *matHeaderCellDef style="text-align: left;">Company</th>
+            <td mat-cell *matCellDef="let element">
+              <div>
+                <span class="spanFont">comp_uq_id:</span>
+                {{ element.comp_uq_id ? element.comp_uq_id : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">comp_id:</span>
+                {{ element.comp_id ? element.comp_id : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">cust_id:</span>
+                {{ element.cust_id ? element.cust_id : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">first_name:</span>
+                {{ element.first_name ? element.first_name : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">last_name:</span>
+                {{ element.last_name ? element.last_name : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">email_id:</span>
+                {{ element.email_id ? element.email_id : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">parent_comp_if_any:</span>
+                {{ element.parent_comp_if_any ? element.parent_comp_if_any : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">pan_flg:</span>
+                {{ element.pan_flg ? element.pan_flg : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">urc_flg:</span>
+                {{ element.urc_flg ? element.urc_flg : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">aadhar_flg:</span>
+                {{ element.aadhar_flg ? element.aadhar_flg : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">gst_flg:</span>
+                {{ element.gst_flg ? element.gst_flg : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">tan_flg:</span>
+                {{ element.tan_flg ? element.tan_flg : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">udhyam_flg:</span>
+                {{ element.udhyam_flg ? element.udhyam_flg : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">remarks:</span>
+                {{ element.remarks ? element.remarks : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">type_of_org:</span>
+                {{ element.type_of_org ? element.type_of_org : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">eff_date as comp_created_date:</span>
+                {{ element['eff_date as comp_created_date'] ? element['eff_date as comp_created_date'] : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">upd_date as comp_upd_date:</span>
+                {{ element['upd_date as comp_upd_date'] ? element['upd_date as comp_upd_date'] : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">iec_flg:</span>
+                {{ element.iec_flg ? element.iec_flg : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">iec_fssai_flg:</span>
+                {{ element.iec_fssai_flg ? element.iec_fssai_flg : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">shop_establish_flg:</span>
+                {{ element.shop_establish_flg ? element.shop_establish_flg : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">business_type:</span>
+                {{ element.business_type ? element.business_type : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">settings:</span>
+                {{ element.settings ? element.settings : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">txn_limit:</span>
+                {{ element.txn_limit ? element.txn_limit : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">turn_over:</span>
+                {{ element.turn_over ? element.turn_over : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">alter_contact_no:</span>
+                {{ element.alter_contact_no ? element.alter_contact_no : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">comp_addr1:</span>
+                {{ element.comp_addr1 ? element.comp_addr1 : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">comp_addr2:</span>
+                {{ element.comp_addr2 ? element.comp_addr2 : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">area:</span>
+                {{ element.area ? element.area : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">city:</span>
+                {{ element.city ? element.city : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">country:</span>
+                {{ element.country ? element.country : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">door_no:</span>
+                {{ element.door_no ? element.door_no : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">email:</span>
+                {{ element.email ? element.email : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">lob:</span>
+                {{ element.lob ? element.lob : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">pin_code:</span>
+                {{ element.pin_code ? element.pin_code : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">premise:</span>
+                {{ element.premise ? element.premise : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">state:</span>
+                {{ element.state ? element.state : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">street:</span>
+                {{ element.street ? element.street : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">address_created_date:</span>
+                {{ element.address_created_date ? element.address_created_date : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">addr_upd_date:</span>
+                {{ element.addr_upd_date ? element.addr_upd_date : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">web:</span>
+                {{ element.web ? element.web : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">year_of_establied_id:</span>
+                {{ element.year_of_establied_id ? element.year_of_establied_id : 'null' }}
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Bank Column -->
+          <ng-container matColumnDef="bank">
+            <th mat-header-cell *matHeaderCellDef style="text-align: left;">Bank</th>
+            <td mat-cell *matCellDef="let element">
+              <div>
+                <span class="spanFont">bank_uq_id:</span>
+                {{ element.bank_uq_id ? element.bank_uq_id : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">acc_name:</span>
+                {{ element.acc_name ? element.acc_name : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">cust_id:</span>
+                {{ element.cust_id ? element.cust_id : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">acc_no:</span>
+                {{ element.acc_no ? element.acc_no : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">acc_type:</span>
+                {{ element.acc_type ? element.acc_type : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">aggr_id:</span>
+                {{ element.aggr_id ? element.aggr_id : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">alias_id:</span>
+                {{ element.alias_id ? element.alias_id : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">bank_abbr:</span>
+                {{ element.bank_abbr ? element.bank_abbr : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">bank_name:</span>
+                {{ element.bank_name ? element.bank_name : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">bank_reg_status:</span>
+                {{ element.bank_reg_status ? element.bank_reg_status : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">br_name:</span>
+                {{ element.br_name ? element.br_name : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">col_limit:</span>
+                {{ element.col_limit ? element.col_limit : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">corp_usr_id:</span>
+                {{ element.corp_usr_id ? element.corp_usr_id : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">corp_id:</span>
+                {{ element.corp_id ? element.corp_id : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">cust_map_id:</span>
+                {{ element.cust_map_id ? element.cust_map_id : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">bank_created_date:</span>
+                {{ element.bank_created_date ? element.bank_created_date : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">email_flg:</span>
+                {{ element.email_flg ? element.email_flg : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">ifsc_code:</span>
+                {{ element.ifsc_code ? element.ifsc_code : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">imps_verify:</span>
+                {{ element.imps_verify ? element.imps_verify : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">maker_checker_flg:</span>
+                {{ element.maker_checker_flg ? element.maker_checker_flg : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">mobile_no:</span>
+                {{ element.mobile_no ? element.mobile_no : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">name:</span>
+                {{ element.name ? element.name : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">pmt_restr:</span>
+                {{ element.pmt_restr ? element.pmt_restr : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">sftp_flg:</span>
+                {{ element.sftp_flg ? element.sftp_flg : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">sms_flg:</span>
+                {{ element.sms_flg ? element.sms_flg : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">src:</span>
+                {{ element.src ? element.src : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">status:</span>
+                {{ element.status ? element.status : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">trans_mode:</span>
+                {{ element.trans_mode ? element.trans_mode : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">trans_type:</span>
+                {{ element.trans_type ? element.trans_type : 'null' }}
+              </div>
+              <div>
+                <span class="spanFont">bussiness_vpa:</span>
+                {{ element.bussiness_vpa ? element.bussiness_vpa : 'null' }}
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let element; columns: displayedColumns;" style="cursor: pointer;"></tr>
+        </table>
+
+        <div *ngIf="dataSource.data.length === 0" class="flex justify-center pt-10">
+          <img src="assets/images/nodata_svg.svg" alt="No Data Available">
+        </div>
+      </div>
+    </form>
+    <mat-paginator
+      [pageSizeOptions]="[5, 10, 15]"
+      [pageSize]="pageSize"
+      [pageIndex]="currentPage"
+      [length]="estimatedTotal"
+      (page)="onPageChange($event)"
+      showFirstLastButtons
+    ></mat-paginator>
+  </div>
+</div>

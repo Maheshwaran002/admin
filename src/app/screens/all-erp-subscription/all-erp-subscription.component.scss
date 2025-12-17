@@ -1,0 +1,42 @@
+.grid-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Space between rows */
+  padding: 16px;
+}
+
+.form-row {
+  display: flex;
+  align-items: baseline; /* Vertically center the label and input */
+  gap: 10px; /* Space between label and input */
+}
+
+.form-label {
+  width: 120px; /* Fixed width for labels to ensure alignment */
+  font-weight: 500;
+}
+
+.form-field {
+  flex: 1; /* Input field takes remaining space */
+}
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem; // spacing between items
+  margin-bottom: 1rem;
+}
+
+.search-field {
+  flex: 1; // let search expand
+  max-width: 250px; // optional limit
+}
+
+.title {
+  margin: 0; // remove default h2 margin
+  flex: none;
+}
+
+button {
+  white-space: nowrap; // prevent wrapping
+}

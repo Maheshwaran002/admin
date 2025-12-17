@@ -1,0 +1,50 @@
+<div class="form-container">
+    <h2>Save Tan Details</h2>
+    <form [formGroup]="tanForm" (ngSubmit)="saveTan()">
+        <mat-form-field appearance="outline" class="full-width">
+            <input matInput placeholder="Enter Tan No" formControlName="tanNo" style="text-transform: uppercase;">
+            <mat-error *ngIf="tanForm.get('tanNo')?.hasError('required')">
+              *Tan No is required
+            </mat-error>
+            <mat-error *ngIf="tanForm.get('tanNo')?.hasError('pattern')">
+             *Invalid Tan NO
+            </mat-error>
+          </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <input matInput placeholder="Enter Company Name" formControlName="companyName">
+        <mat-error *ngIf="tanForm.get('companyName')?.hasError('required')">
+          *Company Name is required
+        </mat-error>
+        <mat-error *ngIf="tanForm.get('companyName')?.hasError('pattern')">
+          *Company Name can only contain letters, numbers, spaces, and &.,()- (2-50 characters)
+        </mat-error>
+      </mat-form-field>
+  
+      <mat-form-field appearance="outline" class="full-width">
+        <input matInput placeholder="Enter Message" formControlName="message">
+        <mat-error *ngIf="tanForm.get('message')?.hasError('required')">
+          *Mesasge is required
+        </mat-error>
+        <mat-error *ngIf="tanForm.get('message')?.hasError('pattern')">
+            *Mesasge can only contain letters, numbers, spaces, and &.,()- (2-50 characters)
+        </mat-error>
+      </mat-form-field>
+  
+      <mat-form-field appearance="outline" class="full-width">
+        <input matInput placeholder="Enter Verify" formControlName="verify">
+        <mat-error *ngIf="tanForm.get('verify')?.hasError('required')">
+         *Verify is required
+        </mat-error>
+        
+      </mat-form-field>
+      <div class="flex justify-center">
+        <button type="submit" class="submit-btn flex pt-10 pb-10 pr-30 pl-30 ternary br-8 fnt-12 font-semibold" mat-raised-button color="primary">
+          Search
+        </button>
+      </div>
+    </form>
+  </div>
+
+  
+  

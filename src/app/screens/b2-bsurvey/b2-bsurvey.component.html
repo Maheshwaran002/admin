@@ -1,0 +1,50 @@
+<div class="form-container">
+    <h2>B2B Survey Search</h2>
+    <form [formGroup]="surveyForm" (ngSubmit)="saveSurvey()">
+      <mat-form-field appearance="outline" class="full-width">
+        <input matInput placeholder="Enter Company Name" formControlName="companyName">
+        <mat-error *ngIf="surveyForm.get('companyName')?.hasError('required')">
+          Company Name is required
+        </mat-error>
+        <mat-error *ngIf="surveyForm.get('companyName')?.hasError('pattern')">
+          Company Name can only contain letters, numbers, spaces, and &.,()- (2-50 characters)
+        </mat-error>
+      </mat-form-field>
+  
+      <mat-form-field appearance="outline" class="full-width">
+        <input matInput placeholder="Enter User Name" formControlName="userName">
+        <mat-error *ngIf="surveyForm.get('userName')?.hasError('required')">
+          User Name is required
+        </mat-error>
+        <mat-error *ngIf="surveyForm.get('userName')?.hasError('pattern')">
+          User Name can only contain letters and spaces (2-30 characters)
+        </mat-error>
+      </mat-form-field>
+  
+      <mat-form-field appearance="outline" class="full-width">
+        <input matInput placeholder="Enter Mobile No" formControlName="mobileNo">
+        <mat-error *ngIf="surveyForm.get('mobileNo')?.hasError('required')">
+          Mobile Number is required
+        </mat-error>
+        <mat-error *ngIf="surveyForm.get('mobileNo')?.hasError('pattern')">
+          Mobile Number must be 10 digits, starting with 6-9
+        </mat-error>
+      </mat-form-field>
+  
+      <mat-form-field appearance="outline" class="full-width">
+        <input matInput placeholder="Enter E-mail" formControlName="email">
+        <mat-error *ngIf="surveyForm.get('email')?.hasError('required')">
+          E-mail is required
+        </mat-error>
+        <mat-error *ngIf="surveyForm.get('email')?.hasError('pattern')">
+          Please enter a valid email address
+        </mat-error>
+      </mat-form-field>
+  
+      <div class="flex justify-center">
+        <button type="submit" class="submit-btn flex pt-10 pb-10 pr-30 pl-30 ternary br-8 fnt-12 font-semibold" mat-raised-button color="primary">
+          Search
+        </button>
+      </div>
+    </form>
+  </div>

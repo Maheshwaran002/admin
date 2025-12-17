@@ -1,0 +1,4 @@
+@import url(../../../styles.scss);
+::ng-deep.mat-mdc-dialog-surface {
+  border-radius: 6px;
+}/*# sourceMappingURL=logout-confirmation-dialog.component.css.map */

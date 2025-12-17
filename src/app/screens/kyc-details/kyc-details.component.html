@@ -1,0 +1,49 @@
+<div class="backdrop">
+  <div class="card">
+    <div class="symbol">
+      <div class="title">{{ title }}</div>
+      <div slot="end">
+        <mat-icon (click)="closeDialog()"style='cursor: pointer;'>close</mat-icon>
+      </div>
+    </div>
+    <div class="cardcontent">
+      <form #kycForm="ngForm" (ngSubmit)="saveKyc(kycForm)" class="flex flex-column items-center" style="margin: 0px;">
+        <div class="dtl-div">
+          <label>{{ subTitle }} <span class="vg-required">*</span></label>
+          <input
+            type="text"
+            [placeholder]="placeholder"
+            [name]="formControlName"
+            [(ngModel)]="kycValue"
+           style="text-transform: uppercase !important"
+            [pattern]="data.type === 'gst' ? gstRegex.source : data.type === 'pan' ? panRegex.source : tanRegex.source"
+            required
+            #kycInput="ngModel"
+          />
+        </div>
+      </form>
+      <div *ngIf="panUpdated" class="success-info">
+        *{{panDigiDetails}}
+      </div>
+      <div *ngIf="gstUpdated" class="success-info">
+        *{{gstDigiDetails}}
+      </div>
+      <div *ngIf="tanUpdated" class="success-info">
+        *{{tanDigiDetails}}
+      </div>
+      <div *ngIf="kycInput.invalid && kycInput.touched"  >
+        <span class="vg-required error-text pl-5" *ngIf="kycInput.errors?.['required']">*This field is required</span>
+        <span class="vg-required error-text pl-5" *ngIf="kycInput.errors?.['pattern']">*Invalid {{ data.type.toUpperCase() }} format</span>
+      </div>
+      <div class="flex justify-center">
+        <button
+          type="button"
+          class=" submit-btn flex items-center mb-10 mt-10 pt-10 pb-10 pr-30 pl-30 ternary br-8 fnt-12 font-semibold"
+          (click)="searchKyc(kycForm)"
+        >
+          Search
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

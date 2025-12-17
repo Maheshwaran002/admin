@@ -1,0 +1,47 @@
+<div class="sidebar" *ngIf="showSidebar">
+  <ul>
+    <li
+      *ngFor="let item of menuItems"
+      [class.disabled]="isDisabled"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      [routerLink]="!item.hasDropdown ? [item.path] : null"
+      (click)="
+        item.hasDropdown ? toggleDropDown(item.path) : sideNavMenu(item.path)
+      "
+    >
+      <div class="menu-item">
+        <i class="fa" [ngClass]="item.icon"></i>
+        <span class="menu-label">{{ item.label }}</span>
+
+        <!-- Dynamic arrow -->
+        <i
+          *ngIf="item.hasDropdown"
+          class="fa-solid ml-25 arrow"
+          [ngClass]="
+            openDropdown === item.path ? 'fa-caret-up' : 'fa-caret-down'
+          "
+        ></i>
+      </div>
+
+      <!-- Dropdown (generic for any type of options) -->
+      <ul
+        class="dropdown"
+        *ngIf="
+          item.hasDropdown &&
+          openDropdown === item.path &&
+          (item.kycOptions || item.delOptions)
+        "
+      >
+        <li
+          *ngFor="let subItem of item.kycOptions || item.delOptions"
+          [routerLink]="[subItem.path]"
+          routerLinkActive="active-sub"
+          (click)="sideNavMenu(subItem.path)"
+        >
+          {{ subItem.label }}
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>

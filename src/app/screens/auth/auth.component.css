@@ -1,0 +1,137 @@
+input {
+  border: 1px solid white !important;
+  border-bottom: 1px solid darkgrey !important;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box !important;
+  background-color: #f7fefc;
+}
+
+input:focus {
+  border-bottom: 2px solid #F25959 !important;
+}
+
+::ng-deep.material-icons {
+  font-size: 14px !important;
+}
+
+.navbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px;
+  background-color: #333;
+  color: white;
+}
+
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.logout-btn:hover {
+  text-decoration: underline;
+}
+
+.container {
+  background-image: url(../../../../public/assests/images/login_background.jpg);
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  width: 100%;
+  position: relative; /* To ensure the card is above the background */
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.2); /* Semi-transparent white background */
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  margin: 0 auto;
+  box-sizing: border-box;
+  box-shadow: 0 0.5em 1em rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px); /* This will add the blur effect for the frosted glass look */
+  border-radius: 10px; /*for rounded corners */
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: inherit;
+  box-shadow: inset 0 0 3000px rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 426px) {
+  .container {
+    background-image: none;
+    background: linear-gradient(135deg, #E8DCE4, #D6E3F5);
+  }
+  .img {
+    padding-bottom: 60px;
+  }
+  .img img {
+    height: 60px;
+    width: 190px;
+  }
+  form {
+    margin-right: 0;
+  }
+  .content {
+    margin: 5px;
+  }
+  .card {
+    width: 100%;
+    margin: 0px 0;
+    padding: 10px;
+    box-shadow: none;
+    background: none !important;
+    border-radius: 0px;
+  }
+  .card::before {
+    content: none;
+  }
+  .card-input {
+    padding: 8px 12px; /* Slightly smaller padding */
+    font-size: 14px; /* Slightly smaller text */
+    border-radius: 18px; /* Slightly smaller radius */
+    border-bottom: none;
+  }
+  input {
+    border: 1px solid lightgrey !important;
+    border-radius: 6px;
+  }
+  .button {
+    padding-top: 10px;
+  }
+  .button .login-btn {
+    width: 100%;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+  }
+  section {
+    justify-content: center;
+  }
+}/*# sourceMappingURL=auth.component.css.map */

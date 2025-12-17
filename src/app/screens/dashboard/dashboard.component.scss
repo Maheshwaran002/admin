@@ -1,0 +1,9 @@
+.mat-mdc-form-field-subscript-wrapper{
+    height: 0px !important;
+}
+:root{
+    ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+        background-color: grey !important;
+    }
+}
+

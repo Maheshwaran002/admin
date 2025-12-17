@@ -1,0 +1,164 @@
+<h4 style="text-align: center;">Company Profile details</h4>
+<form [formGroup]="CompanyLog">
+  <div class=" content  flex col-gap-30 justify-end p-10">
+    <div>
+      <mat-form-field appearance="fill">
+        <input matInput placeholder="Enter Company Id" formControlName="compId" >
+      </mat-form-field>
+    </div>
+    <div>
+      <button class="btn submit-btn flex items-center pt-10 pb-10 pr-30 pl-30 ternary br-8 fnt-12 font-semibold" (click)="CompanyProfile()">Search</button>
+    </div>
+  </div>
+</form>
+<div *ngIf="showTable" class="tab">
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+      <ng-container matColumnDef="sno">
+        <th mat-header-cell *matHeaderCellDef> S.No </th>
+        <td mat-cell *matCellDef="let element; let i = index"> {{ i + 1 }} </td>
+      </ng-container>
+      <!--  ID Column -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef> ID</th>
+        <td mat-cell *matCellDef="let row"  style="cursor: pointer;">
+          {{ row.id }}
+        </td>
+      </ng-container>
+      <!-- Company ID Column -->
+      <ng-container matColumnDef="compId">
+        <th mat-header-cell *matHeaderCellDef>Company ID</th>
+        <td mat-cell *matCellDef="let row">{{ row.compId }}
+        </td>
+      </ng-container>
+      <!-- Customer id Column -->
+      <ng-container matColumnDef="custId">
+        <th mat-header-cell *matHeaderCellDef>Customer ID</th>
+        <td mat-cell *matCellDef="let row">{{ row.custId }}
+        </td>
+      </ng-container>
+      <!-- Name Column -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef style="text-align: left">Name</th>
+        <td mat-cell *matCellDef="let element" >
+          <div>
+            <span class="spanFont">First Name:</span>
+            {{name}}
+          </div>
+          <div>
+            <span class="spanFont">Middle Name:</span>
+            {{ element.middleName ? element.middleName : 'null' }}
+          </div>
+          <div>
+            <span class="spanFont">Last Name:</span>
+            {{ element.lastName ? element.lastName : 'null' }}
+          </div>
+          <div>
+            <span class="spanFont">Other Company Name:</span>
+            {{ element.otherCompName ? element.otherCompName : 'null' }}
+          </div>
+        </td>
+      </ng-container>
+     <!-- flag Column -->
+     <ng-container matColumnDef="flag">
+        <th mat-header-cell *matHeaderCellDef style="text-align: left">Flag</th>
+        <td mat-cell *matCellDef="let element" >
+          <div>
+            <span class="spanFont">Aadhar Flag:</span>
+            {{ element.aadharFlag ? element.aadharFlag : 'null' }}
+          </div>
+          <div>
+            <span class="spanFont">Gst Flag:</span>
+            {{ element.gstFlag ? element.gstFlag : 'null' }}
+          </div>
+          <div>
+            <span class="spanFont">Pan Flag:</span>
+            {{ element.panFlag ? element.panFlag : 'null' }}
+          </div>
+          <div>
+            <span class="spanFont">Tan Flag:</span>
+            {{ element.tanFlag ? element.tanFlag : 'null' }}
+          </div>
+          <div>
+            <span class="spanFont">Udhyam Flag:</span>
+            {{ element.udhyamFlag ? element.udhyamFlag : 'null' }}
+          </div>
+          <div>
+            <span class="spanFont">Urc Flag:</span>
+            {{ element.urcFlag ? element.urcFlag : 'null' }}
+          </div>
+        </td>
+      </ng-container>
+      <!--  Date Column -->
+        <ng-container matColumnDef="date">
+            <th mat-header-cell *matHeaderCellDef style="text-align: left">Date</th>
+            <td mat-cell *matCellDef="let element" >
+            <div>
+                <span class="spanFont"> Eff Date:</span>
+                {{ element.effDate ? element.effDate : 'null' }}
+            </div>
+            <div>
+                <span class="spanFont">Updated Date:</span>
+                {{ element['upd?Date'] ? element['upd?Date'] : 'null' }}
+            </div>
+            
+            </td>
+        </ng-container>
+          <!--  remarks Column -->
+      <ng-container matColumnDef="remarks">
+        <th mat-header-cell *matHeaderCellDef>Remarks</th>
+        <td mat-cell *matCellDef="let row"  style="cursor: pointer;">
+          {{ row.remarks }}
+        </td>
+      </ng-container>
+          <!--  organisation Column -->
+          <ng-container matColumnDef="organisation">
+            <th mat-header-cell *matHeaderCellDef>Type of Organisation</th>
+            <td mat-cell *matCellDef="let row"  style="cursor: pointer;">
+              {{ row.typeOfOrg }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="more">
+            <th mat-header-cell *matHeaderCellDef> Actions </th>
+            <td mat-cell *matCellDef="let row">
+                <mat-icon [matMenuTriggerFor]="actionMenu" class="menu-icon" matTooltip="More actions" style="cursor: pointer;">more_vert</mat-icon>
+                <mat-menu #actionMenu="matMenu">
+                    <button mat-menu-item (click)="editRow(row)">
+                        <mat-icon>edit</mat-icon>
+                        <span>Edit</span>
+                    </button>
+                </mat-menu>
+            </td>
+        </ng-container>
+      <!-- Table Header and Rows -->
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;" ></tr>
+    </table>
+    <div *ngIf="dataSource.data.length === 0" class="flex justify-center pt-10">
+      <img src="assets/images/nodata_svg.svg" />
+    </div>
+    </div>
+
+
+    <!-- Edit Dialog Template -->
+<ng-template #editDialog>
+    <h2 mat-dialog-title class="dialog-title">
+        Edit Bank Details
+        <mat-icon class="close-icon" (click)="dialogRef.close()">close</mat-icon>
+    </h2>
+    <mat-dialog-content class="dialog-content">
+        <form [formGroup]="editForm">
+            <mat-form-field appearance="outline" class="full-width">
+                <label >Comp ID</label>
+                <input matInput id="bankId" formControlName="compId" placeholder="Company Id" readonly="compId"> 
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="full-width">
+                <label>First Name</label>
+                <input matInput id="bankId" formControlName="firstName" placeholder="Company Name"> 
+            </mat-form-field>
+        </form>
+    </mat-dialog-content>
+    <mat-dialog-actions style="display: flex;justify-content: center;">
+       
+        <button mat-raised-button color="primary" (click)="saveEditedRow()">Save</button>
+    </mat-dialog-actions>
+</ng-template>

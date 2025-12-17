@@ -1,0 +1,437 @@
+<div class="container">
+  <h4 style="text-align: center">Subscription Details</h4>
+  <form [formGroup]="subscriptionLog">
+    <div class="content flex col-gap-30 justify-end p-10">
+      <div>
+        <mat-form-field appearance="fill">
+          <input
+            matInput
+            placeholder="Enter Company Id"
+            formControlName="compId"
+          />
+        </mat-form-field>
+      </div>
+      <div>
+        <button
+          class="btn submit-btn flex items-center pt-10 pb-10 pr-30 pl-30 ternary br-8 fnt-12 font-semibold"
+          (click)="getSubscription()"
+        >
+          Search
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div *ngIf="showTable" class="table-container">
+    <table
+      mat-table
+      [dataSource]="dataSource"
+      style="width: 100%; overflow-y: scroll"
+    >
+      <ng-container matColumnDef="idGroup">
+        <th mat-header-cell *matHeaderCellDef style="text-align: left">
+          ID Details
+        </th>
+        <td mat-cell *matCellDef="let element">
+          <div>
+            <span class="spanFont">ID:</span>
+            {{ element.id ? element.id : "null" }}
+          </div>
+          <div>
+            <span class="spanFont">Bank ID:</span>
+            {{ element.bankId ? element.bankId : "null" }}
+          </div>
+          <div>
+            <span class="spanFont">Comp ID:</span>
+            {{ element.compId ? element.compId : "null" }}
+          </div>
+          <div>
+            <span class="spanFont">CustMap ID:</span>
+            {{ element.custMapId ? element.custMapId : "null" }}
+          </div>
+          <div>
+            <span class="spanFont">AccNo:</span>
+            {{ element.accNo ? element.accNo : "null" }}
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="b2bGroup">
+        <th mat-header-cell *matHeaderCellDef style="text-align: left">
+          B2B Details
+        </th>
+        <td mat-cell *matCellDef="let element" style="width: 400px">
+          <div>
+            <span class="spanFont">Platform Fee:</span>
+            {{ element.B2bPlatformFee ? element.B2bPlatformFee : "null" }}
+          </div>
+          <div>
+            <span class="spanFont">B2B No:</span>
+            {{ element.b2bNo ? element.b2bNo : "null" }}
+          </div>
+          <div>
+            <span class="spanFont"> Invoice No:</span>
+            {{ element.b2bInvoiceNo ? element.b2bInvoiceNo : "null" }}
+          </div>
+          <div>
+            <span class="spanFont"> UTR No:</span>
+            {{ element.b2bUtrNo ? element.b2bUtrNo : "null" }}
+          </div>
+          <div>
+            <span class="spanFont"> Txn ID:</span>
+            {{ element.B2bTxnId ? element.B2bTxnId : "null" }}
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="statusGroup">
+        <th mat-header-cell *matHeaderCellDef style="text-align: left">
+          Status Details
+        </th>
+        <td mat-cell *matCellDef="let element">
+          <div>
+            <span class="spanFont">Sub Status:</span>
+            {{ element.subStatus ? element.subStatus : "null" }}
+          </div>
+          <div>
+            <span class="spanFont">Package Type:</span>
+            {{ element.packType ? element.packType : "null" }}
+          </div>
+          <div>
+            <span class="spanFont">Transaction :</span>
+            {{ element.txnStatus ? element.txnStatus : "null" }}
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="flagsGroup">
+        <th mat-header-cell *matHeaderCellDef style="text-align: left">
+          Flags
+        </th>
+        <td mat-cell *matCellDef="let element" style="width: 400px">
+          <div>
+            <span class="spanFont">Statutory:</span>
+            {{ element.statutoryFlg ? element.statutoryFlg : "null" }}
+          </div>
+          <div>
+            <span class="spanFont">Customer Duty :</span>
+            {{ element.custDutyFlg ? element.custDutyFlg : "null" }}
+          </div>
+          <div>
+            <span class="spanFont">SEZ :</span>
+            {{ element.sezFlg ? element.sezFlg : "null" }}
+          </div>
+          <div>
+            <span class="spanFont">Stock Statement :</span>
+            {{ element.stkStmtSubFlg ? element.stkStmtSubFlg : "null" }}
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="datesGroup">
+        <th mat-header-cell *matHeaderCellDef style="text-align: left">
+          Dates
+        </th>
+        <td mat-cell *matCellDef="let element">
+          <div>
+            <span class="spanFont">Effective Date:</span>
+            {{ element.effDate ? element.effDate : "null" }}
+          </div>
+          <div>
+            <span class="spanFont">Expiry Date:</span>
+            {{ element.expiryDate ? element.expiryDate : "null" }}
+          </div>
+          <div>
+            <span class="spanFont">Update Date:</span>
+            {{ element.updDate ? element.updDate : "null" }}
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="addOnsIdGroup">
+        <th mat-header-cell *matHeaderCellDef style="text-align: left">
+          ID Details
+        </th>
+        <td mat-cell *matCellDef="let element">
+          <div>
+            <span class="spanFont">AddOns ID:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.id
+                ? element.eftB2bSubScriptionAddOns.id
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">B2B Subscription ID:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.b2bSubsId
+                ? element.eftB2bSubScriptionAddOns.b2bSubsId
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">State ID:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.stateId
+                ? element.eftB2bSubScriptionAddOns.stateId
+                : "null"
+            }}
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="addOnsFeesGroup">
+        <th mat-header-cell *matHeaderCellDef style="text-align: left">Fees</th>
+        <td mat-cell *matCellDef="let element">
+          <div>
+            <span class="spanFont">Statutory Fee:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.statutoryFee
+                ? element.eftB2bSubScriptionAddOns.statutoryFee
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">Customer Duty Fee:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.cdutyFee
+                ? element.eftB2bSubScriptionAddOns.cdutyFee
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">SEZ Fee:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.sezFee
+                ? element.eftB2bSubScriptionAddOns.sezFee
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">Stock Statement Fee:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.stkStmtFee
+                ? element.eftB2bSubScriptionAddOns.stkStmtFee
+                : "null"
+            }}
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="addOnsStatutoryTxnGroup">
+        <th mat-header-cell *matHeaderCellDef style="text-align: left">
+          Statutory Transaction
+        </th>
+        <td mat-cell *matCellDef="let element">
+          <div>
+            <span class="spanFont">Statutory Txn ID:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.statutoryTxnId
+                ? element.eftB2bSubScriptionAddOns.statutoryTxnId
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">Statutory UTR No:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.statutoryUtrNo
+                ? element.eftB2bSubScriptionAddOns.statutoryUtrNo
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">Statutory Date:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.statutoryDate
+                ? element.eftB2bSubScriptionAddOns.statutoryDate
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">Statutory Txn Status:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.statutoryTxnStatus
+                ? element.eftB2bSubScriptionAddOns.statutoryTxnStatus
+                : "null"
+            }}
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="addOnsCdutyTxnGroup">
+        <th mat-header-cell *matHeaderCellDef style="text-align: left">
+          Customer Duty Transaction
+        </th>
+        <td mat-cell *matCellDef="let element">
+          <div>
+            <span class="spanFont">Customer Duty Txn ID:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.cdutyTxnId
+                ? element.eftB2bSubScriptionAddOns.cdutyTxnId
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">Customer Duty UTR No:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.cdutyUtrNo
+                ? element.eftB2bSubScriptionAddOns.cdutyUtrNo
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">Customer Duty Date:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.cdutyDate
+                ? element.eftB2bSubScriptionAddOns.cdutyDate
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">Customer Duty Txn Status:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.cdutyTxnStatus
+                ? element.eftB2bSubScriptionAddOns.cdutyTxnStatus
+                : "null"
+            }}
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="addOnsSezTxnGroup">
+        <th mat-header-cell *matHeaderCellDef style="text-align: left">
+          SEZ Transaction
+        </th>
+        <td mat-cell *matCellDef="let element">
+          <div>
+            <span class="spanFont">SEZ Txn ID:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.sezTxnId
+                ? element.eftB2bSubScriptionAddOns.sezTxnId
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">SEZ UTR No:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.sezUtrNo
+                ? element.eftB2bSubScriptionAddOns.sezUtrNo
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">SEZ Date:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.sezDate
+                ? element.eftB2bSubScriptionAddOns.sezDate
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">SEZ Txn Status:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.sezTxnStatus
+                ? element.eftB2bSubScriptionAddOns.sezTxnStatus
+                : "null"
+            }}
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="addOnsStkStmtTxnGroup">
+        <th mat-header-cell *matHeaderCellDef style="text-align: left">
+          Stock Statement Transaction
+        </th>
+        <td mat-cell *matCellDef="let element">
+          <div>
+            <span class="spanFont">Stock Statement Txn ID:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.stkStmtTxnId
+                ? element.eftB2bSubScriptionAddOns.stkStmtTxnId
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">Stock Statement UTR No:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.stkStmtUtrNo
+                ? element.eftB2bSubScriptionAddOns.stkStmtUtrNo
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">Stock Statement Date:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.stkStmtDate
+                ? element.eftB2bSubScriptionAddOns.stkStmtDate
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">Stock Statement Txn Status:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.stkStmtTxnStatus
+                ? element.eftB2bSubScriptionAddOns.stkStmtTxnStatus
+                : "null"
+            }}
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="addOnsMiscGroup">
+        <th mat-header-cell *matHeaderCellDef style="text-align: left">
+          Miscellaneous
+        </th>
+        <td mat-cell *matCellDef="let element">
+          <div>
+            <span class="spanFont">Transaction Status:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.txnStatus
+                ? element.eftB2bSubScriptionAddOns.txnStatus
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">Effective Date:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.effDate
+                ? element.eftB2bSubScriptionAddOns.effDate
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">Update Date:</span>
+            {{
+              element.eftB2bSubScriptionAddOns?.updDate
+                ? element.eftB2bSubScriptionAddOns.updDate
+                : "null"
+            }}
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let element">
+          <button mat-icon-button [matMenuTriggerFor]="menu">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="getUserActiveDeactive(element)">
+              <mat-icon *ngIf="element.subStatus === 'Y'">lock</mat-icon>
+              <mat-icon *ngIf="element.subStatus === 'N'">lock_open</mat-icon>
+              <span *ngIf="element.subStatus === 'Y'">Deactivate</span>
+              <span *ngIf="element.subStatus === 'N'">Activate</span>
+            </button>
+          </mat-menu>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+    <div *ngIf="dataSource.data.length === 0" class="flex justify-center pt-10">
+      <img src="assets/images/nodata_svg.svg" alt="No Data" />
+    </div>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<!-- logout svg image-->
+<div class="flex justify-center pt-20">
+  <img src="assets/images/log_out.svg" height="30px" width="30px">
+</div>
+
+<!-- logout mat Dialog Box-->
+<div mat-dialog-title class="txt-center font-semibold fnt-24 fnt-quick">Logout?</div>
+<mat-dialog-content class="txt-center fnt-16">Are you sure you want to logout?</mat-dialog-content>
+<mat-dialog-actions align="center">
+  <button mat-stroked-button  (click)="onConfirm()" class="yes-btn primary br-22 pt-4 pb-4 pr-36 pl-36"><span>YES</span></button>
+  <button mat-stroked-button  (click)="onCancel()" class="no-btn white br-22 pt-4 pb-4 pr-36 pl-36"><span>NO</span></button>
+</mat-dialog-actions>

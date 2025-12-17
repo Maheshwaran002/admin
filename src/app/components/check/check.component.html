@@ -1,0 +1,17 @@
+<app-reusable-table
+  [title]="'Invoice List'"
+  [displayedColumns]="columns"
+  [data]="invoiceData"
+  [searchable]="true"
+  [paginatable]="true"
+  [noDataMessage]="'No invoices found'"
+  [noDataImage]="'assets/no-data.svg'"
+  [selectedOption]="'Date'"
+  (rowClick)="handleRowClick($event)"
+  (filter)="handleFilter($event)"
+  (pageChange)="handlePageChange($event)"
+  (searchSubmit)="handleSearchSubmit($event)"
+  [action]="'edit'"
+  (actionClick)="handleAction($event)"
+>
+</app-reusable-table>

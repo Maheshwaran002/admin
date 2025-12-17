@@ -1,0 +1,83 @@
+.grid-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Space between rows */
+  padding: 16px;
+}
+
+.form-row {
+  display: flex;
+  align-items: baseline; /* Vertically center the label and input */
+  gap: 10px; /* Space between label and input */
+}
+
+.form-label {
+  width: 120px; /* Fixed width for labels to ensure alignment */
+  font-weight: 500;
+}
+
+.form-field {
+  flex: 1; /* Input field takes remaining space */
+}
+
+.filter-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  top: 0px;
+  width: 60px;
+  background-color: #262262;
+  margin-left: 6px;
+  border-radius: 4px;
+  .mdc-notched-outline,
+  .mat-mdc-notch-piece,
+  .mdc-notched-outline__trailing {
+    border: none !important;
+  }
+  .mat-mdc-notch-piece {
+    border: none !important;
+  }
+  .mdc-text-field--outlined .mat-mdc-form-field-infix {
+    padding: 4px !important;
+    min-height: 0px !important;
+  }
+  .mat-mdc-form-field,
+  button {
+    height: 36px;
+  }
+}
+.filter-container:hover {
+  width: 200px;
+  border-radius: 4px;
+  transition: width 1s;
+}
+.icon {
+  color: white;
+  padding: 5px;
+  position: relative;
+  right: 20px;
+  padding: 5px 10px 5px 10px !important;
+}
+.filter-container .mat-mdc-input-element {
+  color: white !important;
+  -webkit-text-fill-color: white !important; /* Fallback for some browsers */
+  caret-color: white !important; /* Keep cursor white */
+}
+.mat-mdc-form-field-type-mat-select:not(.mat-form-field-disabled)
+  .mat-mdc-text-field-wrapper {
+  border-radius: 4px !important;
+}
+.mat-mdc-select-value-text {
+  font-size: 14px;
+}
+.mat-datepicker-content .mat-calendar {
+  background-color: white !important;
+}
+::ng-deep .small-placeholder .mat-form-field-label {
+  font-size: 2px !important;
+}
+.search-field input::placeholder {
+  color: black;
+  opacity: 0.3;
+}

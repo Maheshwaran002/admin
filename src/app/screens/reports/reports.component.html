@@ -1,0 +1,100 @@
+<div class="container w-100">
+  <div class="card bg-white-100 mb-80">
+    <h4 class="fnt-16 txt-center mb-20">Report Details</h4>
+
+ <form [formGroup]="reportForm">
+
+  <!-- FILTER ROW -->
+  <div class="flex items-center justify-end gap-4 w-full flex-nowrap">
+
+    <!-- REPORT TYPE -->
+    <mat-form-field appearance="fill" class="pr-20 pb-10">
+      <mat-select
+        [(value)]="selectedReport"
+        (selectionChange)="onReportChange()">
+        <mat-option *ngFor="let r of reportTypes" [value]="r.value">
+          {{ r.label }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- MONTH PICKER -->
+    <mat-form-field
+      appearance="fill"
+      class="pr-20 pb-10 "
+      *ngIf="selectedReport !== 'SETTINGS'">
+      <input matInput [matDatepicker]="picker" formControlName="monthDate">
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker
+        #picker
+        startView="multi-year"
+        (monthSelected)="picker.close()">
+      </mat-datepicker>
+    </mat-form-field>
+
+    <!-- SETTINGS FIELDS -->
+    <ng-container *ngIf="selectedReport === 'SETTINGS'">
+
+      <mat-form-field appearance="fill" class="pr-20 pb-10">
+        <input matInput  placeholder="Enter Company ID" formControlName="compId">
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="pr-20 pb-10">
+        <mat-select formControlName="approve" placeholder="Approval Status">
+          <mat-option *ngFor="let opt of approveOptions" [value]="opt.value" >
+            {{ opt.label }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+    </ng-container>
+
+    <!-- SEARCH BUTTON -->
+    <button
+      mat-raised-button
+      color="primary"
+      class="pb-20"
+      type="button"
+      (click)="onSearch()"
+      [disabled]="loading">
+      Search
+    </button>
+
+  </div>
+
+</form>
+
+
+<!-- TABLE -->
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8 w-full">
+
+  <ng-container *ngFor="let column of displayedColumns" [matColumnDef]="column">
+    <th mat-header-cell *matHeaderCellDef>
+      {{ getHeaderText(column) }}
+    </th>
+    <td mat-cell *matCellDef="let element">
+      {{ element[column] }}
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+</table>
+
+<!-- NO DATA -->
+<div *ngIf="dataSource.data.length === 0" class="flex justify-center pt-10">
+  <img src="assets/images/nodata_svg.svg" />
+</div>
+
+      <mat-paginator
+        [pageSize]="pageSize"
+        [pageIndex]="pageIndex"
+        [pageSizeOptions]="[5, 10, 20]"
+        [length]="estimatedTotal"
+        (page)="onPageChange($event)"
+        showFirstLastButtons
+      ></mat-paginator>
+  </div>
+ 
+</div>

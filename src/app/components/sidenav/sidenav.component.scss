@@ -1,0 +1,188 @@
+.sidebar {
+  width: 60px; /* Initial narrow width */
+  height: calc(100vh - 75px);
+  position: fixed;
+  top: 75px;
+  left: 0;
+  background-color: white;
+  padding: 10px;
+  overflow-y: auto;
+  transition: width 0.3s ease;
+  margin-top: 3px;
+}
+
+.sidebar:hover {
+  width: 223px; /* Expanded width on hover */
+}
+
+.fa {
+  font-size: 14px;
+  color: #262262;
+  transition: margin-right 0.3s ease;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.menu-label {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.arrow {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar:hover .menu-label {
+  opacity: 1;
+  width: auto;
+}
+
+.sidebar:hover .fa {
+  margin-right: 8px;
+}
+
+.sidebar:hover .arrow {
+  opacity: 1;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ===== Top-level menu items ===== */
+.sidebar > ul > li {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-bottom: 1px solid #ededed;
+}
+
+/* Highlight parent menu item only when hovering parent itself */
+// .sidebar > ul > li:hover > .menu-item {
+//   background-color: #e2f5fc;
+// }
+
+/* ===== Dropdown items ===== */
+.dropdown {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  width: 100%;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.dropdown li {
+  padding: 10px 20px; /* indent for child items */
+  cursor: pointer;
+  width: 100%;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+/* Hover only highlights the specific child */
+.dropdown li:hover {
+  background-color: #d8ecfa;
+}
+
+/* ===== Active states ===== */
+li {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+
+  &.disabled {
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  &.active {
+    background-color: #1976d2;
+    color: #fff;
+    border-radius: 4px;
+
+    i,
+    .menu-label {
+      color: #fff;
+    }
+  }
+}
+
+.dropdown li.active-sub {
+  background-color: #2196f3;
+  color: #fff;
+  border-radius: 4px;
+}
+
+/* ===== Scrollbar styling ===== */
+.sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: #aeaeae;
+  border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background-color: #737272;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background-color: #f4f4f4;
+}
+
+/* ===== Mobile View ===== */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 60%;
+    height: auto;
+    position: relative;
+    top: 0;
+    border-right: none;
+    padding: 10px;
+  }
+
+  .sidebar ul li {
+    padding: 12px;
+  }
+
+  .mobile-sidenav {
+    width: 70%;
+    left: 15%;
+  }
+
+  /* Always show labels in mobile view */
+  .menu-label {
+    opacity: 1;
+    width: auto;
+    margin-left: 8px;
+  }
+
+  .fa {
+    margin-right: 8px;
+  }
+
+  .arrow {
+    opacity: 1;
+  }
+}

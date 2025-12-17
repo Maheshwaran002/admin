@@ -1,0 +1,72 @@
+
+<ng-template [ngIf]="data.type === 'gst'">
+    <h3 mat-dialog-title class="dialog-title mt-10" >
+        Delete GST Block Details
+        <mat-icon class="close-icon" (click)="dialogRef.close()">close</mat-icon>
+    </h3>
+<mat-dialog-content>
+    <form [formGroup]="deleteGst" class="flex items-center flex-column m-1">
+        <mat-form-field appearance="fill" class="w-100">
+            <input matInput formControlName="gstNo" placeholder="Enter the GSTNo"  style="text-transform: uppercase">
+           <!-- Change the error condition to check the control's validity -->
+            <mat-error *ngIf="deleteGst.get('gstNo')?.hasError('pattern')">
+              Invalid GST Number format
+            </mat-error>
+            <mat-error *ngIf="deleteGst.get('gstNo')?.hasError('required')">
+                GST Number is required
+            </mat-error>
+          </mat-form-field>
+          <mat-dialog-actions>
+            <button mat-button class="delete-btn" (click)="delBlockGstDetails()"  >Delete</button>
+          </mat-dialog-actions>
+    </form>
+</mat-dialog-content>
+</ng-template>
+
+<ng-template [ngIf]="data.type === 'pan'">
+    <h3 mat-dialog-title class="dialog-title mt-10 pt-20" >
+        Delete Pan Block Details
+        <mat-icon class="close-icon" (click)="dialogRef.close()">close</mat-icon>
+    </h3>
+<mat-dialog-content>
+    <form [formGroup]="deletePan" class="flex items-center flex-column m-1">
+        <mat-form-field appearance="fill" class="w-100">
+            <input matInput formControlName="panNo" placeholder="Enter the PanNo"  style="text-transform: uppercase">
+           <!-- Change the error condition to check the control's validity -->
+            <mat-error *ngIf="deletePan.get('panNo')?.hasError('pattern')">
+              Invalid PAN Number format
+            </mat-error>
+            <mat-error *ngIf="deletePan.get('panNo')?.hasError('required')">
+               PAN Number is required
+            </mat-error>
+          </mat-form-field>
+          <mat-dialog-actions>
+            <button mat-button class="delete-btn" (click)="delBlockPanDetails()"  >Delete</button>
+          </mat-dialog-actions>
+    </form>
+</mat-dialog-content>
+</ng-template>
+
+<ng-template [ngIf]="data.type === 'acc'">
+  <h3 mat-dialog-title class="dialog-title mt-10 pt-20" >
+      Delete A/c Details By A/c No
+      <mat-icon class="close-icon" (click)="dialogRef.close()">close</mat-icon>
+  </h3>
+<mat-dialog-content>
+  <form [formGroup]="deleteAcc" class="flex items-center flex-column m-1">
+      <mat-form-field appearance="fill" class="w-100">
+          <input matInput formControlName="accNo" placeholder="Enter the Account Number" >
+         <!-- Change the error condition to check the control's validity -->
+          <mat-error *ngIf="deleteAcc.get('accNo')?.hasError('minlength')">
+            Invalid Account Number 
+          </mat-error>
+          <mat-error *ngIf="deleteAcc.get('accNo')?.hasError('required')">
+             Account Number is required
+          </mat-error>
+        </mat-form-field>
+        <mat-dialog-actions>
+          <button mat-button class="delete-btn" (click)="deletedRow()"  >Delete</button>
+        </mat-dialog-actions>
+  </form>
+</mat-dialog-content>
+</ng-template>

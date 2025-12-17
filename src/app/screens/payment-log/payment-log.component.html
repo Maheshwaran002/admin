@@ -1,0 +1,206 @@
+<div class="container">
+  <div
+    class="card bg-white-100"
+    style="margin: 0px 0px 80px 0px; border-radius: 10px"
+  >
+    <h4 class="txt-center fnt-16">B2B Payment Details</h4>
+    <form [formGroup]="paymentLog" class="mb-20">
+      <div class="filter-container">
+        <mat-form-field
+          appearance="outline"
+          style="-webkit-text-fill-color: white"
+        >
+          <input
+            matInput
+            placeholder="Filter"
+            (keyup)="applyFilter($event)"
+            class="input"
+          />
+          <mat-icon matSuffix class="icon">search</mat-icon>
+        </mat-form-field>
+      </div>
+      <div class="content flex justify-end col-gap-20">
+        <!-- Dropdown for Search Type -->
+        <mat-form-field>
+          <mat-select
+            [(ngModel)]="selectedOption"
+            (selectionChange)="onOptionChange()"
+            formControlName="type"
+            placeholder="Select"
+          >
+            <mat-option *ngFor="let option of options" [value]="option.value">{{
+              option.name
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <!-- Date Picker -->
+        <mat-form-field *ngIf="selectedOption === 'Date'" appearance="fill">
+          <mat-date-range-input [rangePicker]="picker">
+            <input
+              matStartDate
+              placeholder="Start date"
+              formControlName="fromDate"
+            />
+            <input matEndDate placeholder="End date" formControlName="toDate" />
+          </mat-date-range-input>
+          <mat-datepicker-toggle
+            matIconSuffix
+            [for]="picker"
+          ></mat-datepicker-toggle>
+          <mat-date-range-picker #picker></mat-date-range-picker>
+        </mat-form-field>
+        <!-- Input Fields -->
+        <mat-form-field
+          appearance="outline"
+          *ngIf="selectedOption === 'companyId' || selectedOption === 'Date'"
+        >
+          <input
+            matInput
+            [placeholder]="placeholderText"
+            formControlName="compId"
+          />
+        </mat-form-field>
+        <mat-form-field
+          appearance="outline"
+          *ngIf="selectedOption === 'transactionId'"
+        >
+          <input
+            matInput
+            [placeholder]="placeholderText"
+            formControlName="txnId"
+          />
+        </mat-form-field>
+        <!-- Search Button -->
+        <div>
+          <button
+            class="w-100 submit-btn flex items-center pt-10 pb-10 pr-30 pl-30 ternary br-8 fnt-12 font-semibold"
+            (click)="paymentLogDetails(currentPage, pageSize)"
+          >
+            Search
+          </button>
+        </div>
+      </div>
+    </form>
+    <div *ngIf="showTable" class="tab">
+      <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+        <ng-container matColumnDef="sno">
+          <th mat-header-cell *matHeaderCellDef>S.No</th>
+          <td mat-cell *matCellDef="let element; let i = index">{{ i + 1 }}</td>
+        </ng-container>
+        <!-- Company ID Column -->
+        <ng-container matColumnDef="compId">
+          <th mat-header-cell *matHeaderCellDef>Company ID</th>
+          <td mat-cell *matCellDef="let row" style="cursor: pointer">
+            {{ row.compId }}
+          </td>
+        </ng-container>
+        <!-- Module Name Column -->
+        <ng-container matColumnDef="moduleName">
+          <th mat-header-cell *matHeaderCellDef>Module Name</th>
+          <td mat-cell *matCellDef="let row">{{ row.apiModule }}</td>
+        </ng-container>
+        <ng-container matColumnDef="effDate">
+          <th mat-header-cell *matHeaderCellDef>Effective Date</th>
+          <td mat-cell *matCellDef="let row">{{ row.effDate }}</td>
+        </ng-container>
+        <!-- Transaction ID Column -->
+        <ng-container matColumnDef="txnId">
+          <th mat-header-cell *matHeaderCellDef>Transaction ID</th>
+          <td mat-cell *matCellDef="let row">{{ row.txnId }}</td>
+        </ng-container>
+        <!-- Callback Status Column -->
+        <ng-container matColumnDef="callBackStatus">
+          <th mat-header-cell *matHeaderCellDef>CallBack Status</th>
+          <td mat-cell *matCellDef="let row">{{ row.callBackStatus }}</td>
+        </ng-container>
+        <!-- Table Header and Rows -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr
+          mat-row
+          *matRowDef="let row; columns: displayedColumns"
+          (click)="openDetailsDialog(row)"
+          style="cursor: pointer"
+        ></tr>
+      </table>
+      <div
+        *ngIf="dataSource.data.length === 0"
+        class="flex justify-center pt-10"
+      >
+        <img src="assets/images/nodata_svg.svg" />
+      </div>
+    </div>
+    <mat-paginator
+      [pageSizeOptions]="[5, 10, 15]"
+      [pageSize]="pageSize"
+      [pageIndex]="currentPage"
+      [length]="estimatedTotal"
+      (page)="onPageChange($event)"
+      showFirstLastButtons
+    ></mat-paginator>
+  </div>
+</div>
+
+<ng-template #detailsDialog>
+  <h2 mat-dialog-title class="dialog-title">
+    Payment Details
+    <mat-icon class="close-icon" (click)="dialogRef.close()">close</mat-icon>
+  </h2>
+  <mat-dialog-content class="dialog-content">
+    <div class="details-container">
+      <p>
+        <span class="title">Request: </span>
+      </p>
+
+      <div
+        [ngClass]="{
+          response:
+            selectedRow?.req &&
+            stringifyData(selectedRow?.req) !== 'Not available'
+        }"
+      >
+        {{ stringifyData(selectedRow?.req) }}
+      </div>
+      <span
+        class="material-icons copy-icon"
+        (click)="copyToClipboard(selectedRow?.req)"
+        >content_copy</span
+      >
+      <p>
+        <span class="title">Response: </span>
+      </p>
+
+      <div
+        [ngClass]="{
+          response:
+            selectedRow?.res &&
+            stringifyData(selectedRow?.res) !== 'Not available'
+        }"
+      >
+        {{ stringifyData(selectedRow?.res) }}
+      </div>
+      <span
+        class="material-icons copy-icon"
+        (click)="copyToClipboard(selectedRow?.res)"
+        >content_copy</span
+      >
+      <p>
+        <span class="title">Relay Request: </span>
+      </p>
+
+      <div
+        [ngClass]="{
+          response:
+            selectedRow?.relayReq &&
+            stringifyData(selectedRow?.relyTxnId) !== 'Not available'
+        }"
+      >
+        {{ stringifyData(selectedRow?.relayReq) }}
+      </div>
+      <span
+        class="material-icons copy-icon"
+        (click)="copyToClipboard(selectedRow?.relyTxnId)"
+        >content_copy</span
+      >
+    </div>
+  </mat-dialog-content>
+</ng-template>

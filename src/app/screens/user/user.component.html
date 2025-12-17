@@ -1,0 +1,251 @@
+<div class="container">
+  <h4 style="text-align: center">User Details</h4>
+
+  <form [formGroup]="userLog">
+    <div class="search-bar flex items-center gap-5 p-10 justify-end">
+      <mat-form-field appearance="fill" class="search-field">
+        <input
+          matInput
+          placeholder="Enter Mobile No"
+          formControlName="mobileNo"
+        />
+      </mat-form-field>
+
+      <button
+        class="btn submit-btn flex items-center ml-10 mb-17 pt-10 pb-10 pr-30 pl-30 ternary br-8 fnt-12 font-semibold"
+        (click)="getUserDetails()"
+      >
+        Search
+      </button>
+    </div>
+  </form>
+
+  <div *ngIf="showTable" class="table-container tab">
+    <table
+      mat-table
+      [dataSource]="dataSource"
+      class="mat-elevation-z8 custom-table w-100"
+    >
+      <!-- Id Column -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>Id</th>
+        <td mat-cell *matCellDef="let element">
+          <div>
+            <span class="spanFont">Id:</span> {{ element.id || "null" }}
+          </div>
+          <div>
+            <span class="spanFont">userId:</span> {{ element.userId || "null" }}
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Name Column -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <td mat-cell *matCellDef="let element">
+          <div><span class="spanFont">User Name:</span> {{ name }}</div>
+          <div><span class="spanFont">User Type:</span> {{ userType }}</div>
+        </td>
+      </ng-container>
+
+      <!-- Date Column -->
+      <ng-container matColumnDef="createdDate">
+        <th mat-header-cell *matHeaderCellDef>Date</th>
+        <td mat-cell *matCellDef="let element">
+          <div>
+            <span class="spanFont">Created Date:</span>
+            {{
+              element.createdDate
+                ? (element.createdDate | date : "yyyy-MM-dd")
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">Last Updated:</span>
+            {{
+              element.updDate ? (element.updDate | date : "yyyy-MM-dd") : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">Last Login:</span>
+            {{
+              element.lastLoginDate
+                ? (element.lastLoginDate | date : "yyyy-MM-dd")
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">Password Reset:</span>
+            {{
+              element.pwdReset
+                ? (element.pwdReset | date : "yyyy-MM-dd")
+                : "null"
+            }}
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Email Column -->
+      <ng-container matColumnDef="emailId">
+        <th mat-header-cell *matHeaderCellDef>Email</th>
+        <td mat-cell *matCellDef="let element">
+          <div><span class="spanFont">Email:</span> {{ email }}</div>
+        </td>
+      </ng-container>
+
+      <!-- Flag Column -->
+      <ng-container matColumnDef="flag">
+        <th mat-header-cell *matHeaderCellDef>Flag</th>
+        <td mat-cell *matCellDef="let element">
+          <div>
+            <span class="spanFont">Email flag:</span>
+            {{
+              element.emailFlg === "0"
+                ? "Disable"
+                : element.emailFlg === "1"
+                ? "Enable"
+                : "null"
+            }}
+          </div>
+          <div>
+            <span class="spanFont">Otp Flag:</span> {{ element.otpFlg }}
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Status Column -->
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let element">
+          <div>
+            <span class="spanFont">Access Status:</span>
+            {{ element.accStatus || "null" }}
+          </div>
+          <div><span class="spanFont">Access Type:</span> {{ accessType }}</div>
+          <div>
+            <span class="spanFont">Exclusion:</span>
+            {{ element.exclusion === 0 ? "Unapprove" : "Approve" }}
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let element">
+          <button mat-icon-button [matMenuTriggerFor]="menu">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="openLockUnlockDialog(element)">
+              <mat-icon *ngIf="element.accStatus === 'Active'">lock</mat-icon>
+              <mat-icon *ngIf="element.accStatus === 'Pending'"
+                >lock_open</mat-icon
+              >
+              <span *ngIf="element.accStatus === 'Active'">Lock</span>
+              <span
+                *ngIf="element.accStatus === 'Pending'"
+                class="lock"
+                id="lockuser"
+                >unLock</span
+              >
+            </button>
+            <button mat-menu-item (click)="approveUser(element)">
+              <mat-icon *ngIf="element.exclusion === 1">highlight_off</mat-icon>
+              <mat-icon *ngIf="element.exclusion === 0">done</mat-icon>
+              <span *ngIf="element.exclusion === 1"
+                >Other Country Unapprove</span
+              >
+              <span *ngIf="element.exclusion === 0">Other Country Approve</span>
+            </button>
+            <button mat-menu-item (click)="editRow(element)">
+              <mat-icon>edit</mat-icon>
+              <span>Edit e-mail</span>
+            </button>
+            <button mat-menu-item (click)="toggleOtp(element)">
+              <mat-icon *ngIf="element.emailFlg === '1'"
+                >highlight_off</mat-icon
+              >
+              <mat-icon *ngIf="element.emailFlg === '0'">done</mat-icon>
+              <span *ngIf="element.emailFlg === '1'">Disable email OTP</span>
+              <span *ngIf="element.emailFlg === '0'">Enable email OTP</span>
+            </button>
+          </mat-menu>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+
+    <div *ngIf="dataSource.data.length === 0" class="flex justify-center pt-10">
+      <img src="assets/images/nodata_svg.svg" />
+    </div>
+  </div>
+
+  <div
+    *ngIf="loading.loading$ | async"
+    class="spinner-overlay flex justify-center items-center w-100 h-100"
+  >
+    <img src="assets/images/VNG_Loading.gif" />
+  </div>
+</div>
+
+<!-- Edit Dialog -->
+<ng-template #editDialog>
+  <h2 mat-dialog-title class="dialog-title">
+    Edit Email
+    <mat-icon class="close-icon" (click)="dialogRef.close()">close</mat-icon>
+  </h2>
+  <mat-dialog-content class="dialog-content">
+    <form [formGroup]="editForm">
+      <mat-form-field appearance="outline" class="w-100">
+        <label>User Id</label>
+        <input
+          matInput
+          formControlName="userId"
+          placeholder="UserId"
+          readonly="userId"
+        />
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <label>Email</label>
+        <input matInput formControlName="emailId" placeholder="Email Id" />
+      </mat-form-field>
+    </form>
+    <mat-dialog-actions style="display: flex; justify-content: center">
+      <button mat-raised-button color="primary" (click)="saveEditedRow()">
+        Save
+      </button>
+    </mat-dialog-actions>
+  </mat-dialog-content>
+</ng-template>
+
+<!-- Lock Unlock Dialog -->
+<ng-template #lockUnlockDialog>
+  <h2 mat-dialog-title class="dialog-title">
+    {{ lockUnlockTitle }} User
+    <mat-icon class="close-icon" (click)="dialogRef.close()">close</mat-icon>
+  </h2>
+  <mat-dialog-content class="dialog-content">
+    <form [formGroup]="lockUnlockForm">
+      <mat-form-field appearance="outline" class="w-100">
+        <input
+          matInput
+          formControlName="remarks"
+          placeholder="Enter remarks"
+          required
+        />
+        <mat-error *ngIf="lockUnlockForm.get('remarks')?.hasError('required')"
+          >Remarks are required</mat-error
+        >
+      </mat-form-field>
+    </form>
+    <mat-dialog-actions style="display: flex; justify-content: center">
+      <button mat-raised-button color="primary" (click)="confirmLockUnlock()">
+        Save
+      </button>
+      <button mat-raised-button mat-dialog-close>Cancel</button>
+    </mat-dialog-actions>
+  </mat-dialog-content>
+</ng-template>

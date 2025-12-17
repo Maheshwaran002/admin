@@ -1,0 +1,112 @@
+<div class="modal-content">
+  <h2>Save Subscription</h2>
+  <button mat-icon-button class="close-button" (click)="onCancel()">
+    <mat-icon>close</mat-icon>
+  </button>
+
+  <form [formGroup]="activationForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="fill">
+      <input
+        matInput
+        placeholder="Enter Total Amount"
+        formControlName="totalAmt"
+        type="number"
+      />
+      <mat-error *ngIf="activationForm.get('totalAmt')?.hasError('required')">
+        Total Amount is required
+      </mat-error>
+      <mat-error *ngIf="activationForm.get('totalAmt')?.hasError('min')">
+        Amount must be greater than 0
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <input
+        matInput
+        placeholder="Enter Customer Bank ID"
+        formControlName="custBankId"
+      />
+      <mat-error *ngIf="activationForm.get('custBankId')?.hasError('required')">
+        Customer Bank ID is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-select
+        placeholder="Select Payment Status"
+        formControlName="paymentStatus"
+      >
+        <mat-option value="Success">Success</mat-option>
+        <mat-option value="Pending">Pending</mat-option>
+      </mat-select>
+      <mat-error
+        *ngIf="activationForm.get('paymentStatus')?.hasError('required')"
+      >
+        Payment Status is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <input
+        matInput
+        placeholder="Enter Debit Transaction ID"
+        formControlName="debitTxnId"
+      />
+      <mat-error *ngIf="activationForm.get('debitTxnId')?.hasError('required')">
+        Debit Transaction ID is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <input
+        matInput
+        placeholder="Enter Debit UTR"
+        formControlName="debitUtr"
+      />
+      <mat-error *ngIf="activationForm.get('debitUtr')?.hasError('required')">
+        Debit UTR is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-select
+        placeholder="Select Transaction Mode"
+        formControlName="transMode"
+      >
+        <mat-option value="UPI">UPI</mat-option>
+        <mat-option value="NEFT">NEFT</mat-option>
+        <mat-option value="IMPS">IMPS</mat-option>
+        <mat-option value="RTGS">RTGS</mat-option>
+      </mat-select>
+      <mat-error *ngIf="activationForm.get('transMode')?.hasError('required')">
+        Transaction Mode is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <input
+        matInput
+        [matDatepicker]="picker"
+        formControlName="expiryDate"
+        placeholder="enter expiryDate"
+      />
+      <mat-datepicker-toggle
+        matIconSuffix
+        [for]="picker"
+      ></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+      <mat-error *ngIf="activationForm.get('expiryDate')?.hasError('required')">
+        Expiry Date is required
+      </mat-error>
+    </mat-form-field>
+
+    <button
+      mat-raised-button
+      color="primary"
+      type="submit"
+      [disabled]="!activationForm.valid"
+    >
+      Save
+    </button>
+  </form>
+</div>

@@ -1,0 +1,116 @@
+<div class="container flex h-100 relative">
+  <section class="w-100 flex flex-column justify-center items-center">
+    <!-- Glass Stlye Card -->
+    <div class="card relative w-100 br-16">
+      <!-- Login Form -->
+      <form [formGroup]="loginForm" (ngSubmit)="loginUser()">
+        <!-- Company logo and heandings -->
+        <div class="ml-25 flex justify-center flex-column items-center pt-20">
+          <div class="logo-wrapper mb-12 flex items-center justify-center">
+            <img src="assets/favicon.ico" alt="Logo" />
+          </div>
+          <h2 class="fnt-24 font-semibold color-white mt-0 mb-6">
+            Vanghee Neo Banking
+          </h2>
+          <h1 class="fnt-20 font-semibold color-white mt-0 mb-10">
+            Admin Login
+          </h1>
+          <p class="m-0 mb-0">Enter your credentials to access the dashboard</p>
+        </div>
+        <!-- Form Fields -->
+        <div class="content mr-40 ml-40 mb-40 mt-20">
+          <!-- Mobile Number -->
+          <div class="formGroup relative w-100">
+            <label class="fnt-14 font-medium mb-8">Mobile Number</label>
+            <input
+              type="text"
+              placeholder="MobileNumber"
+              formControlName="mobileNo"
+              class="fnt-16 br-8 w-100 pt-12 pb-12 pl-16 pr-16"
+            />
+            <!-- Tooltip Error -->
+            <div
+              *ngIf="
+                loginForm.get('mobileNo')?.touched &&
+                loginForm.get('mobileNo')?.invalid
+              "
+              class="error-tooltip right absolute mt-4 bg-white-100 color-black pt-8 pb-8 pl-12 pr-12 br-4 fnt-14 flex items-center ml-14"
+            >
+              <span
+                class="error-icon fnt-14 pt-2 pb-2 pl-7 pr-7 font-semibold color-white br-4"
+                >!</span
+              >
+              <ng-container
+                *ngIf="loginForm.get('mobileNo')?.hasError('required')"
+                >Please fill out this field.</ng-container
+              >
+              <ng-container
+                *ngIf="loginForm.get('mobileNo')?.hasError('pattern')"
+                >Mobile Number is Invalid.</ng-container
+              >
+              <!-- Tooltip Arrow -->
+              <span class="tooltip-arrow absolute bg-white-100"></span>
+            </div>
+          </div>
+          <!-- Password Field with Eye Icon -->
+          <div class="formGroup pt-20 relative w-100">
+            <label class="fnt-14 font-medium mb-8">Password</label>
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              placeholder="Password"
+              formControlName="pwd"
+              class="fnt-16 br-8 w-100 pt-12 pb-12 pl-16 pr-16"
+            />
+            <button type="button" (click)="togglePassword()" class="eye-icon">
+              <mat-icon>{{
+                showPassword ? "visibility" : "visibility_off"
+              }}</mat-icon>
+            </button>
+            <!-- Tooltip Error -->
+            <div
+              *ngIf="
+                loginForm.get('pwd')?.touched &&
+                loginForm.get('pwd')?.invalid &&
+                loginForm.get('mobileNo')?.valid
+              "
+              class="error-tooltip right absolute mt-4 bg-white-100 color-black pt-8 pb-8 pl-12 pr-12 br-4 fnt-14 flex items-center ml-14"
+            >
+              <span
+                class="error-icon fnt-14 pt-2 pb-2 pl-7 pr-7 font-semibold color-white br-4"
+                >!</span
+              >
+              <ng-container *ngIf="loginForm.get('pwd')?.hasError('required')"
+                >Please fill out this field.</ng-container
+              >
+              <ng-container *ngIf="loginForm.get('pwd')?.hasError('pattern')"
+                >Minimum eight characters.</ng-container
+              >
+              <!-- Tooltip Arrow -->
+              <span class="tooltip-arrow absolute bg-white-100"></span>
+            </div>
+          </div>
+          <!-- Login Button -->
+          <div class="button pt-30 flex justify-center w-100">
+            <button
+              class="btn-green color-white pt-12 pb-12 pr-16 pl-16 br-8 fnt-12 font-semibold"
+              type="submit"
+            >
+              Login
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- Dialog Template for Unauthorized User -->
+<ng-template #unauthorizedDialog>
+  <h2 mat-dialog-title>Access Denied</h2>
+  <mat-dialog-content>
+    <p>{{ dialogData?.message }}</p>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button mat-button [mat-dialog-close]="true" color="primary">OK</button>
+  </mat-dialog-actions>
+</ng-template>

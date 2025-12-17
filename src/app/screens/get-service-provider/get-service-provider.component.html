@@ -1,0 +1,450 @@
+<div *ngIf="showTable" class="tab mb-80">
+  <div class="flex justify-between items-center">
+    <!-- Filter -->
+    <div class="filter-container mb-60">
+      <mat-form-field
+        appearance="outline"
+        style="-webkit-text-fill-color: white"
+      >
+        <input
+          matInput
+          placeholder="Filter"
+          (keyup)="applyFilter($event)"
+          class="input"
+        />
+        <mat-icon matSuffix class="icon">search</mat-icon>
+      </mat-form-field>
+    </div>
+    <div><h2 class="txt-center">Get Service Provider</h2></div>
+
+    <div class="flex">
+      <button
+        class="w-100 green-btn flex items-center pt-10 pb-10 pr-30 pl-30 green br-8 fnt-12 font-semibold"
+        (click)="openSaveDialog()"
+      >
+        Save Provider
+      </button>
+
+      <button
+        class="w-100 delete-btn flex items-center pt-10 pb-10 pr-30 pl-30 br-8 danger fnt-12 font-semibold ml-10"
+        (click)="openDeleteDialog()"
+      >
+        Delete Provider
+      </button>
+    </div>
+
+    <!-- Provider Type -->
+    <div>
+      <form [formGroup]="serviceProvider">
+        <mat-form-field appearance="outline">
+          <mat-label>Provider</mat-label>
+          <mat-select
+            formControlName="type"
+            (selectionChange)="getProviderDetails(0, 9)"
+          >
+            <mat-option value="">Select</mat-option>
+            <mat-option value="b2b">b2b</mat-option>
+            <mat-option value="public">public</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </form>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <table
+    mat-table
+    [dataSource]="dataSource"
+    class="mat-elevation-z8 custom-table"
+  >
+    <!-- S.No -->
+    <ng-container matColumnDef="sno">
+      <th mat-header-cell *matHeaderCellDef style="text-align: center">S.No</th>
+      <td mat-cell *matCellDef="let row; let i = index">
+        {{ i + 1 + pageIndex * pageSize }}
+      </td>
+    </ng-container>
+
+    <!-- Keyword -->
+    <ng-container matColumnDef="keyword">
+      <th mat-header-cell *matHeaderCellDef>Keyword</th>
+      <td mat-cell *matCellDef="let row">{{ row.keyword }}</td>
+    </ng-container>
+
+    <!-- Other columns -->
+    <ng-container matColumnDef="uatUrl">
+      <th mat-header-cell *matHeaderCellDef>Uat Url</th>
+      <td mat-cell *matCellDef="let row">{{ row.uatUrl }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="userName">
+      <th mat-header-cell *matHeaderCellDef>User Name</th>
+      <td mat-cell *matCellDef="let row">{{ row.userName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="pwd">
+      <th mat-header-cell *matHeaderCellDef>Password</th>
+      <td mat-cell *matCellDef="let row">{{ row.pwd }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="clientId">
+      <th mat-header-cell *matHeaderCellDef>Client Id</th>
+      <td mat-cell *matCellDef="let row">{{ row.clientId }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="clientSecret">
+      <th mat-header-cell *matHeaderCellDef>Client Secret</th>
+      <td mat-cell *matCellDef="let row">{{ row.clientSecret }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="grantType">
+      <th mat-header-cell *matHeaderCellDef>Grant Type</th>
+      <td mat-cell *matCellDef="let row">{{ row.grantType }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="produrl">
+      <th mat-header-cell *matHeaderCellDef>Prod Url</th>
+      <td mat-cell *matCellDef="let row">{{ row.produrl }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="publicKey">
+      <th mat-header-cell *matHeaderCellDef>Public Key</th>
+      <td mat-cell *matCellDef="let row">{{ row.publicKey }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="privateKey">
+      <th mat-header-cell *matHeaderCellDef>Private Key</th>
+      <td mat-cell *matCellDef="let row">{{ row.privateKey }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="publicKeyLinux">
+      <th mat-header-cell *matHeaderCellDef>Public Linux Key</th>
+      <td mat-cell *matCellDef="let row">{{ row.publicKeyLinux }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="privateKeyLinux">
+      <th mat-header-cell *matHeaderCellDef>Private Linux Key</th>
+      <td mat-cell *matCellDef="let row">{{ row.privateKeyLinux }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="islive">
+      <th mat-header-cell *matHeaderCellDef>Is live</th>
+      <td mat-cell *matCellDef="let row">{{ row.islive }}</td>
+    </ng-container>
+
+    <!-- Actions -->
+    <ng-container matColumnDef="more">
+      <th mat-header-cell *matHeaderCellDef>Actions</th>
+      <td mat-cell *matCellDef="let row">
+        <mat-icon
+          [matMenuTriggerFor]="actionMenu"
+          class="menu-icon"
+          matTooltip="More actions"
+          >more_vert</mat-icon
+        >
+        <mat-menu #actionMenu="matMenu">
+          <button mat-menu-item (click)="editRow(row)">
+            <mat-icon>edit</mat-icon>
+            <span>Edit</span>
+          </button>
+        </mat-menu>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+
+  <!-- No Data -->
+  <div *ngIf="dataSource.data.length === 0" class="flex justify-center pt-10">
+    <img src="assets/images/nodata_svg.svg" />
+  </div>
+
+  <!-- Paginator -->
+  <mat-paginator
+    [pageSizeOptions]="[5, 10, 20]"
+    [pageSize]="pageSize"
+    [pageIndex]="currentPage"
+    [length]="estimatedTotal"
+    (page)="onPageChange($event)"
+    showFirstLastButtons
+  ></mat-paginator>
+</div>
+<!-- Save Dialog -->
+<ng-template #saveDialog>
+  <h2 mat-dialog-title class="dialog-title">
+    Add Service Provider
+    <mat-icon class="close-icon" (click)="dialogRef.close()">close</mat-icon>
+  </h2>
+
+  <mat-dialog-content class="dialog-content">
+    <form [formGroup]="saveForm" class="edit-form">
+      <div class="grid-form">
+        <!-- Keyword -->
+        <div class="form-row">
+          <mat-label class="form-label">Keyword:</mat-label>
+          <mat-form-field appearance="outline" class="form-field search-field">
+            <input matInput formControlName="keyword" placeholder="Keyword" />
+          </mat-form-field>
+        </div>
+
+        <!-- Type -->
+        <div class="form-row">
+          <mat-label class="form-label">Type:</mat-label>
+          <mat-form-field appearance="outline" class="form-field search-field">
+            <mat-select formControlName="type">
+              <mat-option value="b2b">b2b</mat-option>
+              <mat-option value="public">public</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <!-- Repeat all fields -->
+        <div class="form-row" *ngFor="let field of providerFields">
+          <mat-label class="form-label">{{ field.label }}:</mat-label>
+          <mat-form-field appearance="outline" class="form-field search-field">
+            <input
+              matInput
+              [formControlName]="field.name"
+              [placeholder]="field.label"
+            />
+          </mat-form-field>
+          <mat-error
+            *ngIf="
+              field.name === 'islive' &&
+              saveForm.get('islive')?.hasError('pattern')
+            "
+          >
+            Only Enter 0 or 1
+          </mat-error>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="center">
+    <button mat-raised-button color="primary" (click)="saveNewProvider()">
+      Save
+    </button>
+  </mat-dialog-actions>
+</ng-template>
+
+<!-- Edit Dialog -->
+<ng-template #editDialog>
+  <h2 mat-dialog-title class="dialog-title">
+    Edit Service Provider
+    <mat-icon class="close-icon" (click)="dialogRef.close()">close</mat-icon>
+  </h2>
+
+  <mat-dialog-content class="dialog-content">
+    <form [formGroup]="editForm" class="edit-form">
+      <div class="grid-form">
+        <!-- Keyword (Disabled) -->
+        <div class="form-row disabled-field">
+          <mat-label class="form-label">Keyword:</mat-label>
+          <mat-form-field appearance="outline" class="form-field">
+            <input matInput formControlName="keyword" placeholder="Keyword" />
+          </mat-form-field>
+        </div>
+
+        <!-- Type (Disabled) -->
+        <div class="form-row disabled-field">
+          <mat-label class="form-label">Type:</mat-label>
+          <mat-form-field appearance="outline" class="form-field">
+            <input matInput formControlName="type" placeholder="Type" />
+          </mat-form-field>
+        </div>
+
+        <!-- UAT URL -->
+        <div class="form-row">
+          <mat-label class="form-label">UAT URL:</mat-label>
+          <mat-form-field appearance="outline" class="form-field search-field">
+            <input
+              matInput
+              formControlName="uatUrl"
+              placeholder="Enter UAT URL"
+            />
+          </mat-form-field>
+        </div>
+
+        <!-- PROD URL -->
+        <div class="form-row">
+          <mat-label class="form-label">PROD URL:</mat-label>
+          <mat-form-field appearance="outline" class="form-field search-field">
+            <input
+              matInput
+              formControlName="produrl"
+              placeholder="Enter PROD URL"
+            />
+          </mat-form-field>
+        </div>
+
+        <!-- Username -->
+        <div class="form-row">
+          <mat-label class="form-label">User Name:</mat-label>
+          <mat-form-field appearance="outline" class="form-field search-field">
+            <input
+              matInput
+              formControlName="userName"
+              placeholder="Enter Username"
+            />
+          </mat-form-field>
+        </div>
+
+        <!-- Password -->
+        <div class="form-row">
+          <mat-label class="form-label">Password:</mat-label>
+          <mat-form-field appearance="outline" class="form-field search-field">
+            <input
+              matInput
+              type="text"
+              formControlName="pwd"
+              placeholder="Enter Password"
+            />
+          </mat-form-field>
+        </div>
+
+        <!-- Client ID -->
+        <div class="form-row">
+          <mat-label class="form-label">Client ID:</mat-label>
+          <mat-form-field appearance="outline" class="form-field search-field">
+            <input
+              matInput
+              formControlName="clientId"
+              placeholder="Enter Client ID"
+            />
+          </mat-form-field>
+        </div>
+
+        <!-- Client Secret -->
+        <div class="form-row">
+          <mat-label class="form-label">Client Secret:</mat-label>
+          <mat-form-field appearance="outline" class="form-field search-field">
+            <input
+              matInput
+              formControlName="clientSecret"
+              placeholder="Enter Client Secret"
+            />
+          </mat-form-field>
+        </div>
+
+        <!-- Grant Type -->
+        <div class="form-row">
+          <mat-label class="form-label">Grant Type:</mat-label>
+          <mat-form-field appearance="outline" class="form-field search-field">
+            <input
+              matInput
+              formControlName="grantType"
+              placeholder="Enter Grant Type"
+            />
+          </mat-form-field>
+        </div>
+
+        <!-- Public Key -->
+        <div class="form-row">
+          <mat-label class="form-label">Public Key:</mat-label>
+          <mat-form-field appearance="outline" class="form-field search-field">
+            <input
+              matInput
+              formControlName="publicKey"
+              placeholder="Enter Public Key"
+            />
+          </mat-form-field>
+        </div>
+
+        <!-- Private Key -->
+        <div class="form-row">
+          <mat-label class="form-label">Private Key:</mat-label>
+          <mat-form-field appearance="outline" class="form-field search-field">
+            <input
+              matInput
+              formControlName="privateKey"
+              placeholder="Enter Private Key"
+            />
+          </mat-form-field>
+        </div>
+
+        <!-- Public Key Linux -->
+        <div class="form-row">
+          <mat-label class="form-label">Public Key Linux:</mat-label>
+          <mat-form-field appearance="outline" class="form-field search-field">
+            <input
+              matInput
+              formControlName="publicKeyLinux"
+              placeholder="Enter Public Key Linux"
+            />
+          </mat-form-field>
+        </div>
+
+        <!-- Private Key Linux -->
+        <div class="form-row">
+          <mat-label class="form-label">Private Key Linux:</mat-label>
+          <mat-form-field appearance="outline" class="form-field search-field">
+            <input
+              matInput
+              formControlName="privateKeyLinux"
+              placeholder="Enter Private Key Linux"
+            />
+          </mat-form-field>
+        </div>
+
+        <!-- Is Live Flag -->
+
+        <div class="form-row">
+          <mat-label class="form-label">Is Live:</mat-label>
+
+          <mat-form-field appearance="outline" class="form-field search-field">
+            <input matInput formControlName="islive" placeholder="0 or 1" />
+            <mat-error *ngIf="editForm.get('islive')?.hasError('pattern')">
+              Only Enter 0 or 1
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="center">
+    <button mat-raised-button color="warn" (click)="saveEditedRow()">
+      Save
+    </button>
+  </mat-dialog-actions>
+</ng-template>
+
+<ng-template #deleteDialog>
+  <h2 mat-dialog-title class="dialog-title">
+    Delete Service Provider
+    <mat-icon class="close-icon" (click)="dialogRef.close()">close</mat-icon>
+  </h2>
+
+  <mat-dialog-content class="dialog-content">
+    <form [formGroup]="deleteForm" class="edit-form">
+      <div class="grid-form">
+        <!-- Keyword -->
+        <div class="form-row">
+          <mat-label class="form-label">Keyword:</mat-label>
+          <mat-form-field appearance="outline" class="form-field search-field">
+            <input matInput formControlName="keyword" placeholder="Keyword" />
+          </mat-form-field>
+        </div>
+
+        <!-- Type -->
+        <div class="form-row">
+          <mat-label class="form-label">Type:</mat-label>
+          <mat-form-field appearance="outline" class="form-field search-field">
+            <mat-select formControlName="type">
+              <mat-option value="b2b">b2b</mat-option>
+              <mat-option value="public">public</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="center">
+    <button mat-raised-button color="primary" (click)="deleteNewProvider()">
+      Delete
+    </button>
+  </mat-dialog-actions>
+</ng-template>

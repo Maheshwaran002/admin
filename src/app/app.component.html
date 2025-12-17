@@ -1,0 +1,13 @@
+<!-- Navbar always visible -->
+<app-navbar *ngIf="showSidenav" ></app-navbar>
+
+<!-- Sidenav (Desktop only, hidden on mobile unless toggled in navbar) -->
+<app-sidenav class="sidenav" *ngIf="showSidenav && !isMobileView"></app-sidenav>
+
+<!-- Loading Spinner -->
+<app-loading-spinner *ngIf="loading.loading$"></app-loading-spinner>
+
+<!-- Main Content -->
+<div [class.content-with-sidenav]="showSidenav && !isMobileView">
+  <router-outlet></router-outlet>
+</div>

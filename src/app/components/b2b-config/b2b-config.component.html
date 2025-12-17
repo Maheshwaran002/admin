@@ -1,0 +1,104 @@
+<div class="container">
+  <div class="sub-container">
+    <div class="key-section" *ngFor="let key of getKeys(editableData)">
+      <div class="value-pair">
+        <div>
+          <input type="checkbox" [(ngModel)]="editableData[key].enable" />
+          {{ key | uppercase }}
+        </div>
+        <div>
+          <textarea [(ngModel)]="editableData[key].reason" rows="4"></textarea>
+        </div>
+        <div>
+          <input
+            type="datetime-local"
+            [(ngModel)]="editableData[key].startTime"
+          />
+        </div>
+        <div>
+          <input
+            type="datetime-local"
+            [(ngModel)]="editableData[key].endTime"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Charges Section -->
+  <div class="charges-container">
+    <div class="key-section" *ngFor="let key of getKeys(editableChargesData)">
+      <div class="value-pair mb-10">
+        <h4 class="section-heading ml-5">{{ key | uppercase }}</h4>
+        <div class="field">
+          <label class="ml-5" *ngIf="editableChargesData[key].charges"
+            >Charges Per Challan</label
+          >
+          <input
+            [(ngModel)]="editableChargesData[key].charges"
+            class="ml-80 w-10"
+          />
+          <mat-icon class="input-icon" *ngIf="editableChargesData[key].charges"
+            >edit</mat-icon
+          >
+        </div>
+        <div
+          class="disclaimer-section m-5"
+          *ngFor="
+            let disclaimer of editableChargesData[key].disclaimer;
+            let i = index
+          "
+        >
+          <div class="field bg-white-100">
+            <div class="flex col-gap-50">
+              <label
+                class="color-black fnt-14 font-semibold ml-5 flex items-center"
+                >Disclaimer (if any)</label
+              >
+              <textarea
+                [(ngModel)]="disclaimer.message"
+                rows="4"
+                cols="32"
+                class="mb-10 mt-5"
+                [placeholder]="
+                  'whether if any message has to be shown in payment screen(optional)'
+                "
+              ></textarea>
+            </div>
+            <div class="checkbox-group flex flex-column">
+              <label class="color-black mb-10 fnt-14 font-semibold ml-3">
+                Get User Acceptance
+                <input
+                  class="ml-23"
+                  type="checkbox"
+                  [(ngModel)]="disclaimer.getUserAcceptance"
+                />
+              </label>
+              <label class="color-black fnt-14 font-semibold ml-3 mb-10">
+                Accept on Default
+                <input
+                  class="ml-45"
+                  type="checkbox"
+                  [(ngModel)]="disclaimer.acceptedOnDefault"
+                />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Notes -->
+  <div style="color: white">
+    <h4 class="section-heading ml-5">Bank Dashboard Notes</h4>
+    <textarea [(ngModel)]="editableNotesData" rows="4" cols="50"></textarea>
+  </div>
+
+  <div style="color: white">
+    <h4 class="section-heading ml-5">Bank Notes</h4>
+    <textarea [(ngModel)]="editableNotesData1" rows="4" cols="50"></textarea>
+  </div>
+
+  <div class="flex justify-center mb-50">
+    <button (click)="saveConfig()">Save</button>
+  </div>
+</div>

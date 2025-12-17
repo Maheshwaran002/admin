@@ -1,0 +1,15 @@
+<mat-form-field class="example-full-width">
+  <input type="text"
+         placeholder="Please Select a Bank"
+         aria-label="Bank selection"
+         matInput
+         [formControl]="selectedBank"
+         [matAutocomplete]="auto">
+  <mat-autocomplete #auto="matAutocomplete" 
+                   (optionSelected)="onBankChange($event.option.value)"
+                   [displayWith]="displayFn">
+    <mat-option *ngFor="let bank of filteredBanks | async" [value]="bank">
+      {{bank.bankName}}
+    </mat-option>
+  </mat-autocomplete>
+</mat-form-field>

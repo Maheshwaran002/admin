@@ -1,0 +1,26 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background with subtle gradient -->
+    <defs>
+        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#f8fafc;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#e2e8f0;stop-opacity:1" />
+        </linearGradient>
+    </defs>
+    <rect width="200" height="200" fill="url(#grad1)"/>
+
+    <!-- Folder icon -->
+    <path d="M60 70 H90 L100 60 H140 V130 H60 Z" fill="none" stroke="#4b5e7e" stroke-width="3"/>
+    <path d="M90 70 H130 V120 H90 Z" fill="#ffffff" stroke="#4b5e7e" stroke-width="3"/>
+
+    <!-- Missing data symbol (X) -->
+    <line x1="95" y1="85" x2="105" y2="95" stroke="#ef4444" stroke-width="3"/>
+    <line x1="105" y1="85" x2="95" y2="95" stroke="#ef4444" stroke-width="3"/>
+
+    <!-- Text -->
+    <text x="100" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="500" fill="#1e293b">
+        No Data Found
+    </text>
+    
+    <!-- Subtle accent line -->
+    <line x1="70" y1="145" x2="130" y2="145" stroke="#93c5fd" stroke-width="2"/>
+</svg>
